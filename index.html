@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plantilla de Escenario de Caso de Uso </title>
+<style>
+  :root{
+    --ink:#1c2b3a;
+    --line:#3a5068;
+    --paper:#fdfcf9;
+    --panel:#f3f0e8;
+    --accent:#7a3b2e;
+    --muted:#6b7280;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:#e9e4d8;
+    font-family:'Georgia','Times New Roman',serif;
+    color:var(--ink);
+    padding:32px 16px 80px;
+  }
+
+  .toolbar{
+    max-width:900px;
+    margin:0 auto 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .toolbar h1{
+    font-size:1.1rem;
+    font-weight:normal;
+    letter-spacing:.04em;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin:0;
+  }
+
+  .toolbar button{
+    font-family:inherit;
+    font-size:.85rem;
+    letter-spacing:.03em;
+    padding:9px 18px;
+    border:1px solid var(--line);
+    background:var(--ink);
+    color:#fff;
+    cursor:pointer;
+    border-radius:2px;
+  }
+
+  .toolbar button:hover{ background:var(--accent); border-color:var(--accent); }
+
+  .toolbar button.secondary{
+    background:transparent;
+    color:var(--ink);
+  }
+  .toolbar button.secondary:hover{ background:var(--panel); }
+
+  .sheet{
+    max-width:900px;
+    margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    box-shadow:0 6px 24px rgba(28,43,58,.15);
+  }
+
+  .sheet-header{
+    padding:20px 28px;
+    border-bottom:2px solid var(--ink);
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+
+  .sheet-header .brand{
+    font-size:.7rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .sheet-header .brand strong{ color:var(--ink); }
+
+  table.uc{
+    width:100%;
+    border-collapse:collapse;
+  }
+
+  table.uc td, table.uc th{
+    border:1px solid #c9c2b0;
+    vertical-align:top;
+    padding:0;
+  }
+
+  .label-cell{
+    width:220px;
+    background:var(--panel);
+    font-size:.78rem;
+    letter-spacing:.02em;
+    font-weight:bold;
+    color:var(--line);
+    padding:10px 12px;
+  }
+
+  .value-cell{ padding:2px; }
+
+  .value-cell input[type="text"],
+  .value-cell textarea{
+    width:100%;
+    border:none;
+    background:transparent;
+    font-family:inherit;
+    font-size:.92rem;
+    color:var(--ink);
+    padding:8px 12px;
+    resize:vertical;
+  }
+
+  .value-cell input[type="text"]:focus,
+  .value-cell textarea:focus{
+    outline:2px solid var(--accent);
+    outline-offset:-2px;
+    background:#fffef9;
+  }
+
+  .value-cell textarea{ min-height:44px; }
+
+  .row-split{ display:flex; }
+  .row-split .label-cell{ flex:0 0 220px; }
+  .row-split .id-cell{
+    flex:0 0 200px;
+    border-left:1px solid #c9c2b0;
+    padding:10px 12px;
+    background:var(--panel);
+  }
+  .row-split .id-cell .label-cell{
+    background:none;
+    padding:0 0 6px;
+    border:none;
+    width:auto;
+  }
+  .row-split .id-value{ width:100%; }
+  .row-split .main{ flex:1; display:flex; }
+
+  .trigger-row{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:10px 12px;
+    font-size:.9rem;
+  }
+  .trigger-row label{ display:flex; align-items:center; gap:6px; cursor:pointer; }
+
+  .section-title{
+    background:var(--ink);
+    color:#fff;
+    font-size:.75rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:8px 12px;
+  }
+
+  table.steps{
+    width:100%;
+    border-collapse:collapse;
+  }
+  table.steps th{
+    background:var(--panel);
+    font-size:.72rem;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--line);
+    text-align:left;
+    padding:8px 12px;
+    border:1px solid #c9c2b0;
+  }
+  table.steps td{
+    border:1px solid #c9c2b0;
+    padding:2px;
+    vertical-align:top;
+  }
+  table.steps td textarea{
+    width:100%;
+    min-height:40px;
+    border:none;
+    background:transparent;
+    font-family:inherit;
+    font-size:.88rem;
+    padding:8px 10px;
+    resize:vertical;
+  }
+  table.steps td textarea:focus{
+    outline:2px solid var(--accent);
+    outline-offset:-2px;
+    background:#fffef9;
+  }
+  td.step-num{
+    width:34px;
+    text-align:center;
+    font-size:.85rem;
+    color:var(--muted);
+    padding-top:10px !important;
+  }
+  td.step-del{
+    width:34px;
+    text-align:center;
+  }
+  td.step-del button{
+    border:none;
+    background:none;
+    color:var(--accent);
+    cursor:pointer;
+    font-size:1rem;
+    line-height:1;
+  }
+
+  .add-step{
+    display:block;
+    width:100%;
+    padding:10px;
+    background:var(--panel);
+    border:none;
+    border-top:1px dashed #c9c2b0;
+    color:var(--line);
+    font-family:inherit;
+    font-size:.82rem;
+    letter-spacing:.03em;
+    cursor:pointer;
+  }
+  .add-step:hover{ background:#e9e4d8; }
+
+  .sheet-footer{
+    text-align:center;
+    font-size:.7rem;
+    color:var(--muted);
+    padding:16px;
+    letter-spacing:.05em;
+  }
+
+  @media print{
+    body{ background:#fff; padding:0; margin:0; }
+    .toolbar{ display:none; }
+    .sheet{ border:none; box-shadow:none; max-width:100%; }
+    .add-step, td.step-del{ display:none; }
+    table.uc, table.steps{ page-break-inside:auto; }
+    tr{ page-break-inside:avoid; }
+    textarea, input{
+      border:none !important;
+      outline:none !important;
+    }
+    .sheet-footer{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <h1>Plantilla de Escenario de Caso de Uso</h1>
+    <div style="display:flex; gap:10px;">
+      <button type="button" class="secondary" onclick="location.reload()">Limpiar</button>
+      <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="sheet-header">
+      <div class="brand">Escenario de Caso de Uso</div>
+    </div>
+
+    <table class="uc">
+      <tr>
+        <td class="label-cell">Nombre del caso de uso</td>
+        <td class="value-cell" colspan="2"><input type="text" placeholder="Ej. Registrarse para la conferencia"></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Área</td>
+        <td class="value-cell"><input type="text" placeholder="Ej. Planeación de la conferencia"></td>
+        <td class="label-cell" style="width:140px;">ID Único</td>
+      </tr>
+    </table>
+    <div style="border-top:1px solid #c9c2b0;">
+      <input type="text" style="width:100%; border:none; padding:8px 12px; font-family:Georgia,serif; font-size:.92rem;" placeholder="Ej. Conf RG 003" id="idUnico">
+    </div>
+
+    <table class="uc">
+      <tr>
+        <td class="label-cell">Actor(es)</td>
+        <td class="value-cell"><input type="text" placeholder="Ej. Participante"></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Interesados</td>
+        <td class="value-cell"><input type="text" placeholder="Ej. Patrocinador de la conferencia, oradores"></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Nivel</td>
+        <td class="value-cell"><input type="text" placeholder="Ej. Blanco / Cometa / Azul / Pez / Negro"></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Descripción</td>
+        <td class="value-cell"><textarea placeholder="Descripción breve del caso de uso"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Evento desencadenador</td>
+        <td class="value-cell"><textarea placeholder="Qué acción del actor inicia el caso de uso"></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Tipo de desencadenador</td>
+        <td class="value-cell">
+          <div class="trigger-row">
+            <label><input type="checkbox"> Externo</label>
+            <label><input type="checkbox"> Temporal</label>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="section-title">Pasos realizados (ruta principal)</div>
+    <table class="steps" id="stepsTable">
+      <thead>
+        <tr>
+          <th style="width:34px;">#</th>
+          <th>Pasos realizados</th>
+          <th>Información para los pasos</th>
+          <th style="width:34px;"></th>
+        </tr>
+      </thead>
+      <tbody id="stepsBody"></tbody>
+    </table>
+    <button type="button" class="add-step" onclick="addStep()">+ Agregar paso</button>
+
+    <table class="uc">
+      <tr>
+        <td class="label-cell">Precondiciones</td>
+        <td class="value-cell"><textarea></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Postcondiciones</td>
+        <td class="value-cell"><textarea></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Suposiciones</td>
+        <td class="value-cell"><textarea></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Garantía de éxito</td>
+        <td class="value-cell"><textarea></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Garantía mínima</td>
+        <td class="value-cell"><textarea></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Requerimientos cumplidos</td>
+        <td class="value-cell"><textarea></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Cuestiones pendientes</td>
+        <td class="value-cell"><textarea></textarea></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Prioridad</td>
+        <td class="value-cell"><input type="text" placeholder="Ej. Alta"></td>
+      </tr>
+      <tr>
+        <td class="label-cell">Riesgo</td>
+        <td class="value-cell"><input type="text" placeholder="Ej. Medio"></td>
+      </tr>
+    </table>
+
+    <div class="sheet-footer">Universidad Panamericana &middot; Ingeniería de Software &middot; Basado en Pressman, "Ingeniería de Software: un enfoque práctico"</div>
+  </div>
+
+<script>
+  let stepCount = 0;
+
+  function addStep(){
+    stepCount++;
+    const tbody = document.getElementById('stepsBody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="step-num">${stepCount}</td>
+      <td><textarea placeholder="Describe la acción del paso"></textarea></td>
+      <td><textarea placeholder="Datos / información involucrada"></textarea></td>
+      <td class="step-del"><button type="button" onclick="removeStep(this)" title="Eliminar paso">&times;</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function removeStep(btn){
+    btn.closest('tr').remove();
+    renumberSteps();
+  }
+
+  function renumberSteps(){
+    const rows = document.querySelectorAll('#stepsBody tr');
+    stepCount = 0;
+    rows.forEach(r => {
+      stepCount++;
+      r.querySelector('.step-num').textContent = stepCount;
+    });
+  }
+
+  // arranca con 3 pasos vacíos como punto de partida
+  addStep();
+  addStep();
+  addStep();
+</script>
+
+</body>
+</html>
